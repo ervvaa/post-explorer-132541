@@ -1,5 +1,6 @@
 import './App.css'
 import {useEffect, useState} from "react";
+import PostCard from "./components/PostCard.jsx";
 
 function App() {
   const [posts, setPosts] = useState([])
@@ -29,14 +30,20 @@ function App() {
   return <div>
     <h1>Post Explorer</h1>
 
-    {posts.map(post => (
+    {/*{posts.map(post => (
         <div key={post.id}>
           <p>ID: {post.id}</p>
           <p>User ID: {post.userId}</p>
           <p>Title: {post.title}</p>
           <p>Body: {post.body}</p>
         </div>
-    ))}
+    ))}*/}
+
+    {
+      posts.map(post => (
+          <PostCard key={post.id} post={post} />
+      ))
+    }
   </div>
 }
 export default App
